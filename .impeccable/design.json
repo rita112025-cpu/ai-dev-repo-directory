@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-10-04T12:43:01.0984483+08:00",
+  "title": "Design System: Mint Ledger Workstation",
+  "extensions": {
+    "colorMeta": {
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "#111411" },
+      "warm-paper": { "role": "neutral", "displayName": "Warm Paper", "canonical": "#fffefa" },
+      "mint-canvas": { "role": "neutral", "displayName": "Mint Canvas", "canonical": "#cfe7d7" },
+      "mint-deep": { "role": "neutral", "displayName": "Deep Mint", "canonical": "#acd3bc" },
+      "status-green": { "role": "primary", "displayName": "Status Green", "canonical": "#278d4b" },
+      "status-green-dark": { "role": "primary", "displayName": "Deep Status Green", "canonical": "#176536" },
+      "signal-amber": { "role": "secondary", "displayName": "Signal Amber", "canonical": "#f2a72b" },
+      "alert-red": { "role": "tertiary", "displayName": "Alert Red", "canonical": "#c9363d" },
+      "muted-ink": { "role": "neutral", "displayName": "Muted Ink", "canonical": "#4b594f" },
+      "rule": { "role": "neutral", "displayName": "Rule", "canonical": "#172019" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Repository names in the detail sheet." },
+      "headline": { "displayName": "Headline", "purpose": "The page title in the sticky top bar." },
+      "title": { "displayName": "Record Title", "purpose": "Repository names in index records." },
+      "body": { "displayName": "Body", "purpose": "Long-form project descriptions." },
+      "label": { "displayName": "Ledger Label", "purpose": "Metadata, record numbers, URLs, counts, and status labels." }
+    },
+    "shadows": [
+      { "name": "record-lift", "value": "4px 5px 0 rgba(17,20,17,.82)", "purpose": "Default repository-card elevation." },
+      { "name": "control-lift", "value": "3px 4px 0 #172019", "purpose": "Workspace rail items and detail actions." },
+      { "name": "selected-lift", "value": "5px 6px 0 #176536", "purpose": "Selected repository-card elevation." },
+      { "name": "hover-lift", "value": "7px 8px 0 #172019", "purpose": "Repository-card hover elevation." },
+      { "name": "sheet-ambient", "value": "5px 7px 16px rgba(17,20,17,.14), 4px 5px 0 #172019", "purpose": "Combined ambient and structural depth on the detail sheet." },
+      { "name": "active-chip", "value": "2px 3px 0 #f2a72b", "purpose": "Offset signal under an active filter chip." }
+    ],
+    "motion": [
+      { "name": "physical-state", "value": "transform .16s ease, box-shadow .16s ease, background .16s ease", "purpose": "Workspace controls and repository-card state changes." },
+      { "name": "detail-drawer", "value": "transform .28s cubic-bezier(.16,1,.3,1)", "purpose": "Mobile detail drawer entrance and exit." },
+      { "name": "reduced-motion", "value": "transition-duration: .01ms; animation-duration: .01ms", "purpose": "Near-instant state changes when reduced motion is requested." }
+    ],
+    "breakpoints": [
+      { "name": "compact-desktop", "value": "1040px" },
+      { "name": "detail-drawer", "value": "860px" },
+      { "name": "single-column", "value": "620px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Workspace Rail Item",
+      "kind": "nav",
+      "refersTo": "workspace-rail-item",
+      "description": "A tactile workspace filter with icon, label, count, and amber active state.",
+      "html": "<button class=\"ds-rail-item ds-active\" type=\"button\" aria-pressed=\"true\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 5h16v14H4zM4 8l8 5 8-5\"/></svg><span>專案總覽</span><span class=\"ds-rail-count\">48</span></button>",
+      "css": ".ds-rail-item{width:100%;border:2px solid var(--line);border-radius:0;background:var(--paper);color:var(--ink);box-shadow:3px 4px 0 var(--line);padding:10px 9px;display:flex;align-items:center;gap:8px;font-family:\"Trebuchet MS\",\"Noto Sans TC\",sans-serif;font-size:12px;font-weight:800;text-align:left;cursor:pointer;transition:transform .16s ease,box-shadow .16s ease,background .16s ease}.ds-rail-item:hover{transform:translate(-1px,-1px);box-shadow:5px 6px 0 var(--line)}.ds-rail-item:focus-visible{outline:3px solid var(--amber);outline-offset:3px}.ds-rail-item.ds-active{background:var(--amber)}.ds-rail-item svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}.ds-rail-count{margin-left:auto;background:var(--ink);color:white;padding:2px 6px;font:700 11px/1.4 \"Courier New\",monospace}"
+    },
+    {
+      "name": "Search Field",
+      "kind": "input",
+      "refersTo": "search-input",
+      "description": "A ruled search field with leading glyph, hard shadow, and keyboard-shortcut keycap.",
+      "html": "<label class=\"ds-search-wrap\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"10.5\" cy=\"10.5\" r=\"6.5\"/><path d=\"m16 16 5 5\"/></svg><input class=\"ds-search\" type=\"search\" aria-label=\"搜尋專案\" placeholder=\"搜尋名稱、說明或分類…\"><span class=\"ds-keycap\" aria-hidden=\"true\">/</span></label>",
+      "css": ".ds-search-wrap{width:100%;max-width:390px;position:relative;display:block;color:var(--ink)}.ds-search-wrap svg{position:absolute;width:17px;height:17px;left:11px;top:50%;transform:translateY(-50%);fill:none;stroke:currentColor;stroke-width:2;pointer-events:none}.ds-search{box-sizing:border-box;width:100%;border:2px solid var(--line);border-radius:0;background:var(--paper);color:var(--ink);padding:9px 40px 9px 36px;box-shadow:3px 4px 0 rgba(17,20,17,.6);font:12px \"Trebuchet MS\",\"Noto Sans TC\",sans-serif}.ds-search::placeholder{color:#69726c;opacity:1}.ds-search:focus-visible{outline:3px solid var(--amber);outline-offset:3px}.ds-keycap{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:1px solid var(--line);padding:1px 4px;font:700 9px/1.4 \"Courier New\",monospace;background:#eef1ec}"
+    },
+    {
+      "name": "Active Filter Chip",
+      "kind": "chip",
+      "refersTo": "filter-chip-active",
+      "description": "A compact category filter that inverts to ink and gains an amber offset when selected.",
+      "html": "<button class=\"ds-chip ds-active\" type=\"button\" aria-pressed=\"true\">全部 48</button>",
+      "css": ".ds-chip{appearance:none;border:1.5px solid var(--line);border-radius:0;background:var(--paper);color:var(--ink);padding:7px 10px;font:800 10px/1 \"Trebuchet MS\",sans-serif;white-space:nowrap;cursor:pointer}.ds-chip:hover{background:#e9efe9}.ds-chip:focus-visible{outline:3px solid var(--amber);outline-offset:3px}.ds-chip.ds-active{background:var(--ink);color:white;box-shadow:2px 3px 0 var(--amber)}"
+    },
+    {
+      "name": "Repository Record",
+      "kind": "card",
+      "refersTo": "repository-card",
+      "description": "The signature indexed record with overlapping ID tab, ruled footer, and physical selection state.",
+      "html": "<button class=\"ds-repo-card ds-selected\" type=\"button\" aria-pressed=\"true\"><span class=\"ds-repo-id\">IDX-001</span><span class=\"ds-card-main\"><span class=\"ds-repo-name\">OpenHands</span><span class=\"ds-repo-kind\">REPOSITORY</span><span class=\"ds-repo-tagline\">AI 軟體開發代理平台</span><span class=\"ds-repo-url\">github.com/All-Hands-AI/OpenHands</span></span><span class=\"ds-card-foot\"><span class=\"ds-cat-tag\">Agents &amp; Automation</span><span class=\"ds-open-hint\">INSPECT →</span></span></button>",
+      "css": ".ds-repo-card{width:100%;border:2px solid var(--line);border-radius:0;background:var(--paper);color:var(--ink);box-shadow:4px 5px 0 rgba(17,20,17,.82);padding:0;text-align:left;cursor:pointer;position:relative;overflow:visible;transition:transform .16s ease,box-shadow .16s ease}.ds-repo-card:hover{transform:translate(-2px,-2px);box-shadow:7px 8px 0 var(--line)}.ds-repo-card:focus-visible{outline:3px solid var(--amber);outline-offset:3px}.ds-repo-card.ds-selected{background:#f8fff9;box-shadow:5px 6px 0 var(--green-dark)}.ds-repo-card.ds-selected:before{content:\"\";position:absolute;inset:-2px auto -2px -2px;width:7px;background:var(--green);border:2px solid var(--line)}.ds-repo-id{position:absolute;top:-10px;left:-2px;background:var(--amber);border:1.5px solid var(--line);padding:2px 7px;font:800 11px/1.3 \"Courier New\",monospace;z-index:2}.ds-card-main{padding:14px 13px 10px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px 14px;align-items:start}.ds-repo-name{font:900 clamp(16px,1.8vw,20px)/1.05 Georgia,\"Noto Serif TC\",serif;letter-spacing:-.02em}.ds-repo-kind,.ds-repo-url{font:800 11px/1.4 \"Courier New\",monospace;color:var(--muted);text-align:right}.ds-repo-tagline{font:800 12px/1.45 \"Trebuchet MS\",sans-serif;color:#334139}.ds-card-foot{border-top:1.5px solid var(--line);padding:8px 13px;display:flex;align-items:center;gap:8px}.ds-cat-tag{border:1.5px solid var(--line);padding:3px 7px;background:var(--mint);font:800 11px/1.3 \"Courier New\",monospace;text-transform:uppercase}.ds-open-hint{margin-left:auto;font:900 10px/1 \"Courier New\",monospace}"
+    },
+    {
+      "name": "Primary Detail Action",
+      "kind": "button",
+      "refersTo": "action-primary",
+      "description": "The verified green action used to open the selected GitHub project.",
+      "html": "<a class=\"ds-action ds-action-primary\" href=\"#\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M14 4h6v6M20 4l-9 9\"/><path d=\"M18 13v6H5V6h6\"/></svg>開啟 GitHub</a>",
+      "css": ".ds-action{border:2px solid var(--line);border-radius:0;color:var(--ink);text-decoration:none;padding:12px 9px;font:900 11px/1.45 \"Trebuchet MS\",sans-serif;display:inline-flex;justify-content:center;align-items:center;gap:7px;cursor:pointer;box-shadow:3px 4px 0 var(--line)}.ds-action svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2}.ds-action-primary{background:var(--green);color:white}.ds-action:hover{transform:translateY(-1px)}.ds-action:focus-visible{outline:3px solid var(--amber);outline-offset:3px}.ds-action:active{transform:translateY(0)}"
+    },
+    {
+      "name": "Secondary Detail Action",
+      "kind": "button",
+      "refersTo": "action-secondary",
+      "description": "The amber companion action for copying the selected project link.",
+      "html": "<button class=\"ds-action ds-action-secondary\" type=\"button\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"8\" y=\"8\" width=\"11\" height=\"11\"/><path d=\"M16 8V5H5v11h3\"/></svg>複製連結</button>",
+      "css": ".ds-action{border:2px solid var(--line);border-radius:0;color:var(--ink);padding:12px 9px;font:900 11px/1.45 \"Trebuchet MS\",sans-serif;display:inline-flex;justify-content:center;align-items:center;gap:7px;cursor:pointer;box-shadow:3px 4px 0 var(--line)}.ds-action svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2}.ds-action-secondary{background:var(--amber)}.ds-action-secondary.ds-copied{background:var(--mint-deep);color:var(--ink)}.ds-action:hover{transform:translateY(-1px)}.ds-action:focus-visible{outline:3px solid var(--amber);outline-offset:3px}.ds-action:active{transform:translateY(0)}"
+    },
+    {
+      "name": "Detail Sheet",
+      "kind": "custom",
+      "description": "The warm-paper inspection plane with serif identity, ruled metadata, and bilingual copy.",
+      "html": "<section class=\"ds-detail-sheet\"><header class=\"ds-detail-head\"><div class=\"ds-detail-name\">OpenHands</div><div class=\"ds-detail-number\">RECORD<br>#001</div></header><div class=\"ds-detail-meta\"><div><div class=\"ds-meta-label\">Category</div><div class=\"ds-meta-value\">代理與自動化</div></div><div><div class=\"ds-meta-label\">Index status</div><div class=\"ds-meta-value\">VERIFIED LINK</div></div></div><div class=\"ds-detail-copy\"><h2>PROJECT BRIEF</h2><p>可檢視與操作程式碼的開源 AI 開發代理平台。</p></div></section>",
+      "css": ".ds-detail-sheet{box-sizing:border-box;background:var(--paper);color:var(--ink);border:2px solid var(--line);border-radius:0;box-shadow:5px 7px 16px rgba(17,20,17,.14),4px 5px 0 var(--line);padding:20px;min-width:0;overflow-wrap:anywhere}.ds-detail-head{display:flex;justify-content:space-between;gap:16px;padding-bottom:15px;border-bottom:2px solid var(--line)}.ds-detail-name{font:900 clamp(23px,2.8vw,38px)/.98 Georgia,\"Noto Serif TC\",serif;letter-spacing:-.03em}.ds-detail-number{font:800 11px/1.5 \"Courier New\",monospace;color:var(--muted);text-align:right}.ds-detail-meta{display:grid;grid-template-columns:1fr 1fr;gap:13px 18px;padding:16px 0;border-bottom:1.5px solid var(--line)}.ds-meta-label{font:800 11px/1.2 \"Courier New\",monospace;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}.ds-meta-value{font:900 12px/1.45 \"Trebuchet MS\",sans-serif}.ds-detail-copy{padding:17px 0}.ds-detail-copy h2{font:900 11px/1 \"Courier New\",monospace;text-transform:uppercase;letter-spacing:.08em;margin:0 0 10px;padding-bottom:7px;border-bottom:1.5px solid var(--line)}.ds-detail-copy p{font:13px/1.7 \"Trebuchet MS\",\"Noto Sans TC\",sans-serif;margin:0;color:#29322c}"
+    },
+    {
+      "name": "Index Ledger",
+      "kind": "custom",
+      "description": "An inverse operational status block that anchors the detail stack.",
+      "html": "<section class=\"ds-ledger\"><div class=\"ds-ledger-title\"><span>INDEX LOG</span><span>READ-ONLY / CURATED</span></div><div class=\"ds-ledger-row\"><span>DATA</span><span>精選 GitHub 開源專案</span><span class=\"ds-ledger-state\">READY</span></div><div class=\"ds-ledger-row\"><span>FILTER</span><span>分類與全文搜尋</span><span class=\"ds-ledger-state\">LIVE</span></div></section>",
+      "css": ".ds-ledger{box-sizing:border-box;background:var(--ink);color:#eff8f0;border:2px solid var(--line);border-radius:0;box-shadow:4px 5px 0 var(--green);padding:15px;min-width:0;overflow:hidden}.ds-ledger-title{display:flex;align-items:center;justify-content:space-between;font:900 12px/1 \"Courier New\",monospace;text-transform:uppercase;margin-bottom:11px}.ds-ledger-title span:last-child{color:#bfcbc1;font-size:11px}.ds-ledger-row{display:grid;grid-template-columns:48px 1fr auto;gap:8px;padding:8px 0;border-top:1px solid #344038;font:700 11px/1.45 \"Courier New\",monospace}.ds-ledger-row:first-of-type{border-top:0}.ds-ledger-state{color:#6dde91}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Mint Ledger Workstation",
+    "overview": "This is an operate-mode interface shaped like a compact physical index: a mint graph-paper work surface holds stark warm-paper records, hard black rules, clipped labels, and status-colored controls. The mood is retro-enterprise and workmanlike rather than nostalgic decoration; every expressive choice reinforces scanning, selection, and inspection.\n\nDesktop composition is deliberately dense and architectural: a workspace rail, central index, and detail sheet remain simultaneously legible. On narrower screens, the same world compresses into a horizontal workspace rail and a focused detail drawer, preserving the feeling of moving through a working ledger rather than browsing a generic card grid.",
+    "keyCharacteristics": [
+      "Mint graph-paper canvas with opaque or lightly translucent mint work regions.",
+      "Warm-paper records bounded by heavy, near-black rules.",
+      "Hard offset shadows that make controls and records feel physically indexed.",
+      "Georgia display faces, Trebuchet UI copy, and Courier metadata.",
+      "Green for verified actions, amber for active selection, and red reserved as an alert accent.",
+      "Dense desktop triage with a deliberate mobile detail-drawer transition."
+    ],
+    "rules": [
+      { "name": "The Status Has Meaning Rule", "body": "Green confirms or advances, amber selects or focuses, and red stays reserved for genuine alerts.", "section": "colors" },
+      { "name": "The Paper-on-Mint Rule", "body": "Primary reading surfaces are warm paper placed on the mint work canvas; do not flatten the interface into one continuous white field.", "section": "colors" },
+      { "name": "The Three-Voice Rule", "body": "Serif names the record, sans-serif explains it, and monospace indexes it; do not substitute one voice for another.", "section": "typography" },
+      { "name": "The Dense Label Rule", "body": "Operational labels remain small, heavy, and usually uppercase, with spacing used to clarify their function rather than to make them decorative.", "section": "typography" },
+      { "name": "The Three-Zone Rule", "body": "On desktop, preserve rail, index, and detail as visibly distinct working zones separated by structural rules.", "section": "layout" },
+      { "name": "The Drawer Continuity Rule", "body": "Below the desktop breakpoint, detail becomes a modal drawer without changing its content hierarchy or action order.", "section": "layout" },
+      { "name": "The Offset-Is-Structure Rule", "body": "Use hard shadows to explain stacking and pressability; soft shadow is reserved for the detail sheet.", "section": "elevation" },
+      { "name": "The Up-and-Left Rule", "body": "Hovered physical controls move one or two pixels up-left while their offset shadow grows in the opposite direction.", "section": "elevation" },
+      { "name": "The No-Rounding Rule", "body": "Keep interactive and reading surfaces square; rounded cards, pills, and soft capsule navigation do not belong in this system.", "section": "shapes" }
+    ],
+    "dos": [
+      "Do preserve the mint graph-paper canvas behind discrete warm-paper working surfaces.",
+      "Do use 1.5–2px dark rules and hard offset shadows to communicate hierarchy and interactivity.",
+      "Do keep serif, sans-serif, and monospace roles distinct according to the Three-Voice Rule.",
+      "Do maintain the desktop rail–index–detail relationship and the mobile horizontal-rail–detail-drawer relationship.",
+      "Do retain visible keyboard focus, meaningful pressed states, and reduced-motion behavior."
+    ],
+    "donts": [
+      "Don't round cards, fields, chips, or buttons into friendly consumer-app capsules.",
+      "Don't replace the physical offset shadows with diffuse glassmorphism, gradients, or generic floating cards.",
+      "Don't use green, amber, or red as arbitrary decoration; each accent carries status meaning.",
+      "Don't loosen the interface into oversized empty space that breaks the compact ledger rhythm.",
+      "Don't hide the selected record or detail context behind color alone; preserve the left rule, pressed state, and explicit drawer behavior."
+    ]
+  }
+}
